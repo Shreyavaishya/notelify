@@ -1,4 +1,14 @@
+import { useAppData } from "@/context/AppContext";
+import { MoodSelector } from "@/components/dashboard/MoodSelector";
+import { StatsCards } from "@/components/dashboard/StatsCards";
+import { TasksPreview } from "@/components/dashboard/TasksPreview";
+import { HabitRings } from "@/components/dashboard/HabitRings";
+import { QuoteCard } from "@/components/dashboard/QuoteCard";
+import { FloatingActionButton } from "@/components/dashboard/FloatingActionButton";
+
 const Dashboard = () => {
+  const { tasks, journal, habits, todayMood, addMood } = useAppData();
+
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const today = new Date().toLocaleDateString("en-US", {
@@ -7,31 +17,38 @@ const Dashboard = () => {
     day: "numeric",
   });
 
+  const tasksCompleted = tasks.filter((t) => t.completed).length;
+
+  const bestStreak = habits.reduce((max, h) => {
+    let streak = 0;
+    const sorted = [...h.completedDates].sort().reverse();
+    const d = new Date();
+    for (let i = 0; i < sorted.length; i++) {
+      const expected = new Date(d);
+      expected.setDate(expected.getDate() - i);
+      if (sorted[i] === expected.toISOString().slice(0, 10)) streak++;
+      else break;
+    }
+    return Math.max(max, streak);
+  }, 0);
+
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">{greeting} ✨</h1>
+    <div className="max-w-2xl mx-auto space-y-5 pb-24">
+      <div className="animate-fade-in">
+        <h1 className="text-3xl font-semibold tracking-tight">
+          {greeting} <span className="inline-block animate-fade-in">✨</span>
+        </h1>
         <p className="text-muted-foreground mt-1">{today}</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-          { label: "Tasks Done", value: "0", emoji: "✅" },
-          { label: "Habit Streak", value: "0 days", emoji: "🔥" },
-          { label: "Journal Entries", value: "0", emoji: "📝" },
-        ].map((stat) => (
-          <div key={stat.label} className="glass rounded-xl p-5 space-y-2">
-            <span className="text-2xl">{stat.emoji}</span>
-            <p className="text-2xl font-semibold">{stat.value}</p>
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
-          </div>
-        ))}
+
+      <MoodSelector selected={todayMood} onSelect={addMood} />
+      <StatsCards tasksCompleted={tasksCompleted} habitStreak={bestStreak} journalCount={journal.length} />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <TasksPreview />
+        <HabitRings />
       </div>
-      <div className="glass rounded-xl p-6">
-        <p className="text-muted-foreground italic text-center">
-          "The secret of getting ahead is getting started."
-        </p>
-        <p className="text-xs text-muted-foreground/60 text-center mt-2">— Mark Twain</p>
-      </div>
+      <QuoteCard />
+      <FloatingActionButton />
     </div>
   );
 };
