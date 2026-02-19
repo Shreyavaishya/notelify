@@ -11,7 +11,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-const STORAGE_KEY = "mindflow-data";
+const STORAGE_KEY = "Notelify-data";
 
 const SettingsPage = () => {
   const { tasks, journal, habits, moods, setTasks, setJournal, setHabits } = useAppData();
@@ -23,7 +23,7 @@ const SettingsPage = () => {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("mindflow-theme", dark ? "dark" : "light");
+    localStorage.setItem("Notelify-theme", dark ? "dark" : "light");
   }, [dark]);
 
   const handleExport = () => {
@@ -32,7 +32,7 @@ const SettingsPage = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `mindflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `Notelify-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Data exported successfully");
@@ -74,7 +74,7 @@ const SettingsPage = () => {
     <AnimatedPage className="max-w-2xl mx-auto space-y-8">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight mb-1">Settings</h1>
-        <p className="text-muted-foreground text-sm">Customize your MindFlow experience.</p>
+        <p className="text-muted-foreground text-sm">Customize your Notelify experience.</p>
       </div>
 
       <div className="glass rounded-xl divide-y divide-border">

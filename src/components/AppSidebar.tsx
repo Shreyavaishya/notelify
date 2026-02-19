@@ -35,10 +35,10 @@ export function AppSidebar() {
       <SidebarHeader className="p-5">
         <div className="flex items-center gap-2.5">
           <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">M</span>
+            <span className="text-primary-foreground font-bold text-sm">N</span>
           </div>
           <span className="text-lg font-semibold tracking-tight text-foreground">
-            MindFlow
+            Notelify
           </span>
         </div>
       </SidebarHeader>

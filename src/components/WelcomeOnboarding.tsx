@@ -5,12 +5,12 @@ import {
 } from "@/components/ui/dialog";
 import { CheckCircle2, BookOpen, Flame, BarChart3, Sparkles } from "lucide-react";
 
-const ONBOARDING_KEY = "mindflow-onboarded";
+const ONBOARDING_KEY = "Notelify-onboarded";
 
 const steps = [
   {
     icon: Sparkles,
-    title: "Welcome to MindFlow ✨",
+    title: "Welcome to Notelify ✨",
     description: "Your personal productivity companion. Let's take a quick tour of what you can do.",
     color: "text-primary",
   },

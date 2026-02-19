@@ -47,7 +47,7 @@ interface AppContextType extends AppState {
   todayMood: string | null;
 }
 
-const STORAGE_KEY = "mindflow-data";
+const STORAGE_KEY = "Notelify-data";
 
 const defaults: AppState = { tasks: [], journal: [], habits: [], moods: [] };
 
