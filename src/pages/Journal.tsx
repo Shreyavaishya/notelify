@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { JournalEditor } from "@/components/journal/JournalEditor";
 import { JournalTimeline } from "@/components/journal/JournalTimeline";
 import { FocusMode } from "@/components/journal/FocusMode";
+import { AnimatedPage } from "@/components/AnimatedPage";
 
 const Journal = () => {
   const { journal, setJournal } = useAppData();
@@ -70,7 +71,7 @@ const Journal = () => {
     <>
       {focusMode && <FocusMode initialContent={draftContent} onClose={closeFocusMode} />}
 
-      <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <AnimatedPage className="max-w-3xl mx-auto space-y-6">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight mb-1">Journal</h1>
           <p className="text-muted-foreground text-sm">Your thoughts, moods, and reflections.</p>
@@ -95,7 +96,7 @@ const Journal = () => {
         </div>
 
         <JournalTimeline entries={sorted} search={search} onEdit={handleEdit} onDelete={handleDelete} />
-      </div>
+      </AnimatedPage>
     </>
   );
 };

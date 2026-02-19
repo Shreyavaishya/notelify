@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useAppData } from "@/context/AppContext";
+import { AnimatedPage } from "@/components/AnimatedPage";
 import { Calendar as CalendarWidget } from "@/components/ui/calendar";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, BookOpen, Flame, ChevronLeft, ChevronRight } from "lucide-react";
@@ -59,7 +60,7 @@ const Calendar = () => {
   const activeDates = useMemo(() => days.filter((d) => dateMap[format(d, "yyyy-MM-dd")]), [days, dateMap]);
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in">
+    <AnimatedPage className="max-w-5xl mx-auto">
       <h1 className="text-3xl font-semibold tracking-tight mb-1">Calendar</h1>
       <p className="text-muted-foreground text-sm mb-6">
         See your tasks, habits, and journal in one timeline.
@@ -225,7 +226,7 @@ const Calendar = () => {
           )}
         </div>
       </div>
-    </div>
+    </AnimatedPage>
   );
 };
 

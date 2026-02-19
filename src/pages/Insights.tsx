@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useAppData } from "@/context/AppContext";
+import { AnimatedPage } from "@/components/AnimatedPage";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area,
@@ -105,7 +106,7 @@ const Insights = () => {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto animate-fade-in space-y-6">
+    <AnimatedPage className="max-w-5xl mx-auto space-y-6">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight mb-1">Insights</h1>
         <p className="text-muted-foreground text-sm">Your productivity analytics and mood trends.</p>
@@ -240,7 +241,7 @@ const Insights = () => {
           </ResponsiveContainer>
         </div>
       </div>
-    </div>
+    </AnimatedPage>
   );
 };
 

@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AppProvider } from "@/context/AppContext";
 import { AppLayout } from "@/components/AppLayout";
+import { WelcomeOnboarding } from "@/components/WelcomeOnboarding";
 import Dashboard from "./pages/Dashboard";
 import Journal from "./pages/Journal";
 import Tasks from "./pages/Tasks";
@@ -22,6 +23,7 @@ const App = () => (
       <AppProvider>
         <Toaster />
         <Sonner />
+        <WelcomeOnboarding />
         <BrowserRouter>
           <Routes>
             <Route element={<AppLayout />}>
