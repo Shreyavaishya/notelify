@@ -5,10 +5,12 @@ import { TasksPreview } from "@/components/dashboard/TasksPreview";
 import { HabitRings } from "@/components/dashboard/HabitRings";
 import { QuoteCard } from "@/components/dashboard/QuoteCard";
 import { FloatingActionButton } from "@/components/dashboard/FloatingActionButton";
+import { AnimatedPage } from "@/components/AnimatedPage";
 
 const Dashboard = () => {
   const { tasks, journal, habits, todayMood, addMood } = useAppData();
 
+  // ... keep existing code (greeting logic)
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const today = new Date().toLocaleDateString("en-US", {
@@ -33,7 +35,7 @@ const Dashboard = () => {
   }, 0);
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5 pb-24">
+    <AnimatedPage className="max-w-2xl mx-auto space-y-5 pb-24">
       <div className="animate-fade-in">
         <h1 className="text-3xl font-semibold tracking-tight">
           {greeting} <span className="inline-block animate-fade-in">✨</span>
@@ -49,7 +51,7 @@ const Dashboard = () => {
       </div>
       <QuoteCard />
       <FloatingActionButton />
-    </div>
+    </AnimatedPage>
   );
 };
 

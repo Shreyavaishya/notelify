@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { TaskItem } from "@/components/tasks/TaskItem";
 import { TaskDialog } from "@/components/tasks/TaskDialog";
+import { AnimatedPage } from "@/components/AnimatedPage";
+import { EmptyState } from "@/components/EmptyState";
 
 const Tasks = () => {
   const { tasks, setTasks } = useAppData();
@@ -88,7 +90,11 @@ const Tasks = () => {
 
   const renderList = (list: Task[]) =>
     list.length === 0 ? (
-      <p className="text-sm text-muted-foreground/60 text-center py-8">No tasks here ☁️</p>
+      <EmptyState
+        icon="tasks"
+        title="No tasks here"
+        description="Add a task to get started with your productivity journey."
+      />
     ) : (
       <ul className="space-y-2">
         {list.map((task) => (
@@ -107,7 +113,7 @@ const Tasks = () => {
     );
 
   return (
-    <div className="max-w-3xl mx-auto animate-fade-in">
+    <AnimatedPage className="max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight mb-1">Tasks</h1>
@@ -131,7 +137,7 @@ const Tasks = () => {
       </Tabs>
 
       <TaskDialog open={dialogOpen} onOpenChange={setDialogOpen} task={editingTask} onSave={handleSave} />
-    </div>
+    </AnimatedPage>
   );
 };
 

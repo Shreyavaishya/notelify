@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState, useRef } from "react";
 import { useAppData } from "@/context/AppContext";
 import { Download, Upload, Trash2, Sun, Moon } from "lucide-react";
+import { AnimatedPage } from "@/components/AnimatedPage";
 import { toast } from "sonner";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -70,7 +71,7 @@ const SettingsPage = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8 animate-fade-in">
+    <AnimatedPage className="max-w-2xl mx-auto space-y-8">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight mb-1">Settings</h1>
         <p className="text-muted-foreground text-sm">Customize your MindFlow experience.</p>
@@ -146,7 +147,7 @@ const SettingsPage = () => {
           </AlertDialog>
         </div>
       </div>
-    </div>
+    </AnimatedPage>
   );
 };
 

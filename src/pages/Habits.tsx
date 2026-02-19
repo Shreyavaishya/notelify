@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { HabitCard } from "@/components/habits/HabitCard";
 import { HabitDialog } from "@/components/habits/HabitDialog";
+import { AnimatedPage } from "@/components/AnimatedPage";
+import { EmptyState } from "@/components/EmptyState";
 
 const Habits = () => {
   const { habits, setHabits } = useAppData();
@@ -65,7 +67,7 @@ const Habits = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto animate-fade-in">
+    <AnimatedPage className="max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight mb-1">Habits</h1>
@@ -77,9 +79,16 @@ const Habits = () => {
       </div>
 
       {habits.length === 0 ? (
-        <div className="glass rounded-xl p-8 text-center text-muted-foreground/60 text-sm">
-          No habits yet — create your first one above 🌱
-        </div>
+        <EmptyState
+          icon="habits"
+          title="No habits yet"
+          description="Create your first habit and start building streaks! 🌱"
+          action={
+            <Button onClick={openNew} size="sm" className="gap-2">
+              <Plus className="h-3.5 w-3.5" /> New Habit
+            </Button>
+          }
+        />
       ) : (
         <div className="space-y-4">
           {habits.map((habit) => (
@@ -95,7 +104,7 @@ const Habits = () => {
       )}
 
       <HabitDialog open={dialogOpen} onOpenChange={setDialogOpen} habit={editingHabit} onSave={handleSave} />
-    </div>
+    </AnimatedPage>
   );
 };
 
